@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crowdsourced Civic Issue Reporting — Demo</title>
+  <meta name="description" content="Mobile-first crowdsourced civic issue reporting and resolution system (demo)." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">CI</div>
+      <div>
+        <div style="font-weight:700">CivicInbox</div>
+        <div style="font-size:12px;color:var(--muted)">Crowdsourced Issue Reporting</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#admin">Admin</a>
+      <a class="btn" href="#report">Report an Issue</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section>
+        <div class="hero">
+          <h1>Report civic issues in seconds — powered by your phone</h1>
+          <p class="lead">Submit photos, location and voice/text explanation. Track status live and get notified at every stage — Acknowledgment → Confirmation → Resolution.</p>
+
+          <div class="cards">
+            <div class="card">
+              <div class="small">Faster Resolution</div>
+              <div class="kpi">Avg. SLA &lt; 48 hrs</div>
+            </div>
+            <div class="card">
+              <div class="small">Active Reports</div>
+              <div class="kpi" id="kpi-count">0</div>
+            </div>
+            <div class="card">
+              <div class="small">Departments</div>
+              <div class="kpi">7</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <a class="btn" href="#report">Report Now</a>
+            <div style="color:var(--muted)">or download the mobile app (prototype)</div>
+          </div>
+        </div>
+
+        <section id="features" style="margin-top:12px">
+          <h3>Key Features</h3>
+          <ul>
+            <li>Quick reporting with photo, location & voice notes.</li>
+            <li>Real-time status tracking & notifications.</li>
+            <li>Admin dashboard with heatmaps, filters and automated routing.</li>
+            <li>Analytics to track department performance and trends.</li>
+          </ul>
+        </section>
+
+        <section id="how" style="margin-top:12px">
+          <h3>How it works</h3>
+          <ol>
+            <li>Citizen submits a report via the mobile app or website.</li>
+            <li>Automated routing engine categorizes and assigns to a department.</li>
+            <li>Officials acknowledge and start resolving — citizen receives notifications.</li>
+            <li>Report marked resolved and closed with before/after photos.</li>
+          </ol>
+        </section>
+
+        <section id="report" style="margin-top:12px">
+          <h3>Submit an Issue</h3>
+          <form class="report" id="reportForm" onsubmit="return handleSubmit(event)">
+            <label>Issue type</label>
+            <select id="issueType">
+              <option>Road / Pothole</option>
+              <option>Street Light</option>
+              <option>Garbage / Waste</option>
+              <option>Water / Drainage</option>
+              <option>Tree / Park</option>
+              <option>Other</option>
+            </select>
+
+            <label>Short description</label>
+            <input id="title" type="text" placeholder="Example: Large pothole near 5th cross" required />
+
+            <label>Details (voice or text)</label>
+            <div class="row">
+              <div class="col">
+                <textarea id="details" placeholder="Add more context, location cues or landmarks"></textarea>
+              </div>
+              <div style="width:110px;display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+                <button type="button" onclick="startVoice()" id="voiceBtn">🎙️ Record voice</button>
+                <div class="muted" style="font-size:12px">Or upload photo below</div>
+              </div>
+            </div>
+
+            <label>Photo</label>
+            <div class="photo-preview" id="photoPreview">No photo selected</div>
+            <div class="controls">
+              <input type="file" id="photoInput" accept="image/*" />
+              <button type="button" onclick="useLocation()">📍 Use my location</button>
+              <div id="locationInfo" class="muted">Location not set</div>
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
+              <button class="btn" type="submit">Send Report</button>
+              <div class="muted">You will get notifications at each stage.</div>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <aside>
+        <div class="admin">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Admin Dashboard</div>
+              <div class="small">Interactive preview — local demo</div>
+            </div>
+            <div class="pill">Heatmap</div>
+          </div>
+
+          <div id="map" class="flex-center">Map loading... (Mapbox or Leaflet integration)</div>
+
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <button onclick="showAll()">Show all reports</button>
+            <button onclick="clearReports()" style="background:#fff;padding:8px;border-radius:8px">Clear demo</button>
+          </div>
+
+          <div class="list" id="reportList"></div>
+        </div>
+
+        <div style="margin-top:12px;background:var(--card);padding:12px;border-radius:12px;border:1px solid rgba(8,20,50,0.04)">
+          <div style="font-weight:700">Smart Features</div>
+          <ul style="margin:8px 0 0">
+            <li>Automated routing based on issue type & location metadata</li>
+            <li>Performance analytics & SLA monitoring</li>
+            <li>Open data export for transparency</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Built as a demo for a Crowdsourced Civic Issue Reporting & Resolution System — Mobile-first • Scalable • Transparent
+    </footer>
+  </main>
+
+  <div class="mobile-cta" onclick="document.getElementById('report').scrollIntoView({behavior:'smooth'})">Report an Issue</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
